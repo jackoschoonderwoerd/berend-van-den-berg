@@ -1,0 +1,117 @@
+<h2 mat-dialog-title>
+    {{ concert ? 'Edit concert' : 'Add concert' }}
+</h2>
+
+<form [formGroup]="form"
+    (ngSubmit)="save()">
+
+    <mat-dialog-content>
+
+        <mat-form-field>
+            <mat-label>Title</mat-label>
+            <input matInput
+                formControlName="title">
+        </mat-form-field>
+
+        <div class="date-row">
+            <mat-form-field>
+                <mat-label>Start date</mat-label>
+                <input matInput
+                    type="date"
+                    formControlName="startDate">
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>Start time</mat-label>
+                <input matInput
+                    type="time"
+                    formControlName="startTime">
+            </mat-form-field>
+        </div>
+
+        <div class="date-row">
+            <mat-form-field>
+                <mat-label>End date (optional)</mat-label>
+                <input matInput
+                    type="date"
+                    formControlName="endDate">
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>End time (optional)</mat-label>
+                <input matInput
+                    type="time"
+                    formControlName="endTime">
+            </mat-form-field>
+        </div>
+
+        <div class="venue-row">
+            <mat-form-field>
+                <mat-label>Venue</mat-label>
+
+                <mat-select formControlName="venueId">
+                    @for (venue of venuesStore.venues(); track venue.id) {
+                    <mat-option [value]="venue.id">
+                        {{ venue.name }} — {{ venue.city }}
+                    </mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+
+            <button mat-button
+                type="button"
+                (click)="openVenueEditor()">
+                Add venue
+            </button>
+        </div>
+
+        <mat-form-field>
+            <mat-label>Description (Dutch)</mat-label>
+            <textarea matInput
+                rows="3"
+                formControlName="descriptionNl">
+            </textarea>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Description (English)</mat-label>
+            <textarea matInput
+                rows="3"
+                formControlName="descriptionEn">
+            </textarea>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Website / tickets</mat-label>
+            <input matInput
+                type="url"
+                formControlName="website">
+        </mat-form-field>
+
+        <mat-checkbox formControlName="visible">
+            Visible to visitors
+        </mat-checkbox>
+
+        @if (error()) {
+        <p class="error">{{ error() }}</p>
+        }
+
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+
+        <button mat-button
+            type="button"
+            [disabled]="saving()"
+            [mat-dialog-close]="false">
+            Cancel
+        </button>
+
+        <button mat-flat-button
+            type="submit"
+            [disabled]="form.invalid || saving()">
+            {{ saving() ? 'Saving...' : 'Save' }}
+        </button>
+
+    </mat-dialog-actions>
+</form>

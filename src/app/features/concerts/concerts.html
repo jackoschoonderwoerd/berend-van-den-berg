@@ -1,0 +1,114 @@
+<div class="filler"
+    style="height:6rem;"></div>
+<div class="concerts-wrapper">
+
+    <div class="page-header">
+        <!-- <h1>Concerts</h1> -->
+
+        @if (authStore.isLoggedIn()) {
+        <button mat-flat-button
+            (click)="openConcertEditor()">
+            <mat-icon>add</mat-icon>
+            Add concert
+        </button>
+        <button mat-flat-button
+            routerLink="/venues">
+            <mat-icon>arrow_forward</mat-icon>
+            To Venues
+        </button>
+        }
+    </div>
+
+    @if (concertsStore.loading()) {
+    <p>Loading concerts...</p>
+    } @else {
+
+    <section class="upcoming">
+        <div class="paragraph-header">Upcoming concerts</div>
+
+        @for (concert of upcomingConcerts(); track concert.id) {
+        <app-concert-item [concert]="concert"
+            [isAdmin]="authStore.isLoggedIn()"
+            [deleting]="deletingId() === concert.id"
+            (edit)="openConcertEditor($event)"
+            (delete)="deleteConcert($event)" />
+        } @empty {
+        <p>No upcoming concerts scheduled.</p>
+        }
+    </section>
+
+    <section class="past">
+        <div class="paragraph-header">Past concerts</div>
+
+        @for (concert of pastConcerts(); track concert.id) {
+        <app-concert-item [concert]="concert"
+            [isAdmin]="authStore.isLoggedIn()"
+            [deleting]="deletingId() === concert.id"
+            (edit)="openConcertEditor($event)"
+            (delete)="deleteConcert($event)" />
+        } @empty {
+        <p>No past concerts yet.</p>
+        }
+    </section>
+    }
+</div>
+<!-- <div class="concerts-wrapper">
+
+    <div class="page-header">
+        <h1>Concerts</h1>
+
+        @if (authStore.isLoggedIn()) {
+
+        <div class="admin-actions">
+
+            <button mat-button
+                (click)="openVenuesDialog()">
+                <mat-icon>location_on</mat-icon>
+                Manage venues
+            </button>
+
+            <button mat-flat-button
+                (click)="openConcertEditor()">
+                <mat-icon>add</mat-icon>
+                Add concert
+            </button>
+
+        </div>
+
+        }
+    </div>
+
+    @if (concertsStore.loading()) {
+    <p>Loading concerts...</p>
+    } @else {
+
+    <section>
+        <h2>Upcoming concerts</h2>
+
+        @for (concert of upcomingConcerts(); track concert.id) {
+        <app-concert-item [concert]="concert"
+            [isAdmin]="authStore.isLoggedIn()"
+            [deleting]="deletingId() === concert.id"
+            (edit)="openConcertEditor($event)"
+            (delete)="deleteConcert($event)" />
+        } @empty {
+        <p>No upcoming concerts scheduled.</p>
+        }
+    </section>
+
+    <section>
+        <h2>Past concerts</h2>
+
+        @for (concert of pastConcerts(); track concert.id) {
+        <app-concert-item [concert]="concert"
+            [isAdmin]="authStore.isLoggedIn()"
+            [deleting]="deletingId() === concert.id"
+            (edit)="openConcertEditor($event)"
+            (delete)="deleteConcert($event)" />
+        } @empty {
+        <p>No past concerts yet.</p>
+        }
+    </section>
+    }
+
+</div> -->

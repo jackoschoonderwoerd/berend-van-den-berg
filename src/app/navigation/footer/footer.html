@@ -1,16 +1,40 @@
 <div class="wrapper">
     <div class="top">
-        Music, Binnenluiendijk 37, 1621&nbsp;ME Hoorn, The Netherlands +31(0)612991307 berendvandenberg1@gmail.com
+        Music, Binnenluiendijk 37, 1621&nbsp;ME Hoorn, The Netherlands +31(0)612991307 <br>berendvandenberg1<wbr>@gmail.com
     </div>
     <div class="bottom">
-        <p class="dubloen">
+        <!-- <p class="dubloen">
             Amsterdam Music, Dubloen 71, 1628&nbsp;RT Hoorn, The Netherlands +31(0)612991307 hab1@xs4all.nl
-        </p>
+        </p> -->
         <p>
 
-            Amsterdam Music, Binnenluiendijk 37, 1621&nbsp;ME Hoorn, The Netherlands +31(0)612991307 berendvandenberg1@gmail.com
+            Amsterdam Music, Binnenluiendijk 37, 1621&nbsp;ME Hoorn, The Netherlands +31(0)612991307 berendvandenberg1<wbr>@gmail.com
         </p>
 
+
+
+    </div>
+    <div class="login-eruda">
+        @if(!authStore.user()?.email){
+        <button class="login-button"
+            mat-icon-button
+            routerLink="/login">
+            <mat-icon style="color:gray !important">login</mat-icon>
+        </button>
+        } @else {
+        <button class="logout-button"
+            mat-icon-button
+            (click)="authStore.logout()">
+            <mat-icon style="color:gray !important">logout</mat-icon>
+        </button>
+        <!-- <button mat-icon-button
+            (click)="toggleEruda()"
+            [matTooltip]="erudaEnabled() ? 'Disable developer tools' : 'Enable developer tools'">
+            <mat-icon>
+                {{ erudaEnabled() ? 'bug_report' : 'terminal' }}
+            </mat-icon>
+        </button> -->
+        }
     </div>
 
 

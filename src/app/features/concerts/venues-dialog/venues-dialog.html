@@ -1,0 +1,55 @@
+<h2 mat-dialog-title>Manage venues</h2>
+
+<mat-dialog-content>
+
+    @if (venuesStore.loading() || concertsStore.loading()) {
+    <p>Loading venues...</p>
+    } @else {
+
+    @for (venue of venuesStore.venues(); track venue.id) {
+
+    <div class="venue">
+
+        <div class="venue-details">
+            <strong>{{ venue.name }}</strong>
+            <span>{{ venue.address }}</span>
+            <span>{{ venue.city }}</span>
+        </div>
+
+        <div class="actions">
+
+            <button mat-icon-button
+                aria-label="Edit venue"
+                (click)="openVenueEditor(venue)">
+                <mat-icon>edit</mat-icon>
+            </button>
+
+            <button mat-icon-button
+                aria-label="Delete venue"
+                [disabled]="usedVenueIds().has(venue.id!) || deletingId() === venue.id"
+                (click)="deleteVenue(venue)">
+                <mat-icon>delete</mat-icon>
+            </button>
+
+        </div>
+
+    </div>
+
+    } @empty {
+    <p>No venues yet.</p>
+    }
+    }
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button
+        (click)="openVenueEditor()">
+        Add venue
+    </button>
+
+    <button mat-button
+        mat-dialog-close>
+        Close
+    </button>
+</mat-dialog-actions>

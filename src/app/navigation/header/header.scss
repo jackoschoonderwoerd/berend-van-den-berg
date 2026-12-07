@@ -11,8 +11,19 @@ mat-toolbar {
     // border: 1px solid green;
     display: flex;
     justify-content: space-between;
-    img {
+    .logo {
         width: 8rem;
+    }
+    .page-title {
+        display: flex;
+        flex-direction: column;
+        color: white;
+        // font-family: Roboto, sans-serif;
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1.3;
+        text-transform: uppercase;
     }
     nav {
         justify-content: right;
@@ -22,12 +33,13 @@ mat-toolbar {
         flex-wrap: wrap;
         gap: 0.25rem;
         // border: 1px solid red;
-        button {
+        .nav-button {
             text-transform: uppercase;
             font-family: Roboto, sans-serif;
+            color: white;
         }
         mat-menu {
-            a {
+            .menu-dropped-down-link {
                 text-transform: uppercase !important;
             }
         }
@@ -36,5 +48,13 @@ mat-toolbar {
             text-transform: uppercase;
             font-family: Roboto, sans-serif;
         }
+    }
+    .menu-button {
+        mat-icon {
+            color: white;
+        }
+    }
+    .mobile-header {
+        text-align: center;
     }
 }

@@ -1,0 +1,29 @@
+mat-dialog-content {
+    min-width: min(500px, 85vw);
+}
+
+.venue {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+.venue-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.actions {
+    display: flex;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    mat-dialog-content {
+        min-width: 0;
+    }
+}

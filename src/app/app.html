@@ -3,7 +3,8 @@
     <mat-sidenav mode="over"
         position="end"
         [opened]="navigationStore.sidenavOpen()"
-        (openedChange)="navigationStore.setSidenavOpen($event)">
+        (openedChange)="navigationStore.setSidenavOpen($event)"
+        [autoFocus]="false">
 
         <app-sidenav />
 
@@ -22,24 +23,3 @@
     </mat-sidenav-content>
 
 </mat-sidenav-container>
-
-<!-- <mat-sidenav-container>
-
-    <mat-sidenav mode="over"
-        position="end"
-        [opened]="navigationStore.sidenavOpen()"
-        (openedChange)="navigationStore.setSidenavOpen($event)">
-        <app-sidenav></app-sidenav>
-    </mat-sidenav>
-    <mat-sidenav-content>
-
-        <app-header [class.header-hidden]="headerHidden()"></app-header>
-        <main #main
-            (scroll)="onScroll(main)">
-
-            <router-outlet />
-            <app-footer></app-footer>
-        </main>
-
-    </mat-sidenav-content>
-</mat-sidenav-container> -->

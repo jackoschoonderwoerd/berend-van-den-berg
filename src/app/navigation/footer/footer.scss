@@ -2,15 +2,15 @@
     width: 100%;
     background-color: black;
     color: white;
+    position: relative;
     .top {
         background-color: #333333;
         text-align: center;
-        padding: 2rem 1rem;
-        // padding: 2rem;
+        padding: 1rem;
     }
     .bottom > p {
         text-align: center;
-        padding: 2rem;
+        padding: 1rem;
     }
     .bottom {
         .dubloen {
@@ -20,5 +20,20 @@
             letter-spacing: 1.5px;
             text-transform: uppercase;
         }
+    }
+    .login-eruda {
+        position: absolute;
+        left: 0.5rem;
+        bottom: 0.5rem;
+        // .login-button {
+        //     mat-icon {
+        //         color: lightgray;
+        //     }
+        // }
+        // .logout-button {
+        //     mat-icon {
+        //         color: lightgray;
+        //     }
+        // }
     }
 }

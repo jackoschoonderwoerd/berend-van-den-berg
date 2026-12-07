@@ -1,0 +1,26 @@
+.theater-muziek-layout {
+    padding: 1rem;
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+
+    app-bands-navigation {
+        // padding-top: 7rem;
+        position: sticky;
+        top: 7rem;
+        align-self: start;
+    }
+
+    .theater-muziek-content {
+        min-width: 0;
+    }
+
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+    }
+}

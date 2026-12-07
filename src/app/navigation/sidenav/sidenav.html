@@ -10,47 +10,39 @@
                     {{ item.en }}
                 </mat-panel-title>
             </mat-expansion-panel-header>
+            <div class="list-items">
 
-            @for (subItem of item.subMenuItems; track subItem.slug) {
+                @for (subItem of item.subMenuItems; track subItem.slug) {
 
-            <a mat-list-item
-                [routerLink]="['/'+ subItem.slug]"
-                (click)="onCLose()">
-                {{ subItem.en }}
-            </a>
+                <a class="list-item"
+                    [routerLink]="['/'+ subItem.slug]"
+                    routerLinkActive="link-active"
+                    (click)="onCLose()">
+                    {{ subItem.en }}
 
-            }
-            <!-- <mat-expansion-panel-header>
-                <mat-panel-title>
-                    {{ item.en }}
-                </mat-panel-title>
-            </mat-expansion-panel-header>
+                </a>
 
-            @for (subItem of item.subMenuItems; track subItem.slug) {
-            <a mat-list-item
-                [routerLink]="subItem.slug"
-                (click)="onCLose()">
-                {{ subItem.en }}
-            </a>
-            } -->
+                }
+            </div>
         </mat-expansion-panel>
+
 
         } @else {
 
         <a mat-list-item
             [routerLink]="item.slug"
             (click)="onCLose()">
-            {{ item.en }}!!!
+            {{ item.en }}
         </a>
 
         }
         }
     </mat-nav-list>
+    <button class="close-button"
+        mat-icon-button
+        (click)="onCLose()">
+        <mat-icon>close</mat-icon>
+    </button>
 
-    <div class="button-container">
-        <button mat-icon-button
-            (click)="onCLose()">
-            <mat-icon>close</mat-icon>
-        </button>
-    </div>
+
 </div>

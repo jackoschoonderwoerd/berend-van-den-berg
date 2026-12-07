@@ -13,9 +13,11 @@ export class UpdateService {
     private snackBar = inject(MatSnackBar);
 
 
+
+
     constructor() {
-        // console.log('UpdateService instantiated');
-        // console.log('Service worker enabled:', this.swUpdate.isEnabled);
+
+
 
         if (!this.swUpdate.isEnabled) return;
 

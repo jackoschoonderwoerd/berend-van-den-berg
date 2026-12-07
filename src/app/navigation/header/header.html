@@ -1,5 +1,6 @@
 <mat-toolbar>
-    <img src="/logo/berend-logo-final.webp"
+    <img class="logo"
+        src="/logo/berend-logo-final.webp"
         alt="logo">
     <!-- @if(isMobile()) {
 
@@ -8,6 +9,12 @@
         <mat-icon>menu</mat-icon>
     </button>
     } @else { -->
+    <!-- <div class="current-route">
+        {{pageTitle()}}
+
+    </div> -->
+
+
     @if(!uiStore.isMobile()) {
 
     <nav>
@@ -16,8 +23,8 @@
 
         @if (item.subMenuItems?.length) {
 
-        <button mat-button
-            [style]="navigationColor()"
+        <button class="nav-button"
+            mat-button
             [matMenuTriggerFor]="subMenu">
             {{ item.en }}
             <mat-icon>arrow_drop_down</mat-icon>
@@ -27,7 +34,8 @@
 
             @for (subItem of item.subMenuItems; track subItem.slug) {
 
-            <a mat-menu-item
+            <a class="menu-dropped-down-link"
+                mat-menu-item
                 [routerLink]="['/' + subItem.slug]">
                 {{ subItem.en }}
             </a>
@@ -37,9 +45,12 @@
         </mat-menu>
 
         } @else {
+
         <!-- <p>Navigation color: {{ navigationColor() }}</p> -->
+
+
         <a mat-button
-            [style]="navigationColor()"
+            style="color: white;"
             [routerLink]="item.slug">
             {{ item.en }}
         </a>
@@ -48,10 +59,20 @@
         }
     </nav>
     } @else {
+
+    <div class="mobile-header">
+
+        <div class="page-title">
+            @for (part of pageTitle(); track $index) {
+            <div>{{ part }}</div>
+            }
+        </div>
+
+    </div>
     <button class="menu-button"
         (click)="navigationStore.openSidenav()"
         mat-icon-button>
-        <mat-icon [style]="navigationColor()">menu</mat-icon>
+        <mat-icon>menu</mat-icon>
     </button>
     }
 

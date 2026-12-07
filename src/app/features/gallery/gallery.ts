@@ -33,11 +33,61 @@ export class Gallery implements OnDestroy {
                 height: image.height,
                 alt: image.alt
             })),
-            pswpModule: () => import('photoswipe')
+
+            pswpModule: () => import('photoswipe'),
+
+            padding: {
+                top: 16,
+                bottom: 16,
+                left: 16,
+                right: 16
+            },
+
+            initialZoomLevel: (zoom) => {
+                const minimumWidth = 700;
+
+                const imageWidth = zoom.elementSize?.x ?? 1;
+                const imageHeight = zoom.elementSize?.y ?? 1;
+
+                const availableWidth = zoom.panAreaSize?.x ?? imageWidth;
+                const availableHeight = zoom.panAreaSize?.y ?? imageHeight;
+
+                const availableFit = Math.min(
+                    availableWidth / imageWidth,
+                    availableHeight / imageHeight
+                );
+
+                return Math.min(
+                    availableFit,
+                    Math.max(zoom.fit, minimumWidth / imageWidth)
+                );
+            }
+            // initialZoomLevel: (zoom) => {
+            //     const minimumWidth = 700;
+
+            //     return Math.min(
+            //         zoom.fit,
+            //         Math.max(1, minimumWidth / zoom.elementSize.x)
+            //     );
+            // }
         });
 
         this.lightbox.init();
     }
+
+    // constructor() {
+    //     this.lightbox = new PhotoSwipeLightbox({
+    //         dataSource: this.galleryStore.galleryImages().map(image => ({
+    //             src: image.src,
+    //             width: image.width,
+    //             height: image.height,
+    //             alt: image.alt
+    //         })),
+    //         pswpModule: () => import('photoswipe')
+    //     });
+
+    //     this.lightbox.init();
+    // }
 
     openGallery() {
         this.lightbox?.loadAndOpen(0);
@@ -47,17 +97,5 @@ export class Gallery implements OnDestroy {
         this.lightbox?.destroy();
     }
 
-    // ngAfterViewInit(): void {
-    //     this.lightbox = new PhotoSwipeLightbox({
-    //         gallery: this.gallery().nativeElement,
-    //         children: 'a',
-    //         pswpModule: () => import('photoswipe')
-    //     });
 
-    //     this.lightbox.init();
-    // }
-
-    // ngOnDestroy(): void {
-    //     this.lightbox?.destroy();
-    // }
 }

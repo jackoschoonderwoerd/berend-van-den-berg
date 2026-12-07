@@ -1,0 +1,53 @@
+<div class="filler"
+    style="height:6rem;"></div>
+
+<div class="venues-container">
+    <div class="buttons">
+        <button mat-flat-button
+            (click)="openVenueEditor()">
+            Add venue
+        </button>
+        <button mat-flat-button
+            routerLink="/concerts">
+            <mat-icon>arrow_forward</mat-icon>
+            To Concerts
+        </button>
+    </div>
+
+    @for (venue of venuesStore.venues(); track venue.id) {
+    <div class="venue">
+        <span>{{ venue.name }} — {{ venue.city }}</span>
+
+        <div class="actions">
+            <button mat-icon-button
+                (click)="openVenueEditor(venue)">
+                <mat-icon>edit</mat-icon>
+            </button>
+
+            <button mat-icon-button
+                [disabled]="concertsStore.loading() || !venue.id || usedVenueIds().has(venue.id)"
+                (click)="deleteVenue(venue)">
+                <mat-icon>delete</mat-icon>
+            </button>
+        </div>
+    </div>
+    }
+</div>
+
+<!-- <div class="filler"
+    style="height:6rem;"></div>
+<button mat-button
+    (click)="openVenueEditor()">
+    Add venue
+</button>
+
+@for (venue of venuesStore.venues(); track venue.id) {
+<div class="venue">
+    <span>{{ venue.name }} — {{ venue.city }}</span>
+
+    <button mat-icon-button
+        (click)="openVenueEditor(venue)">
+        <mat-icon>edit</mat-icon>
+    </button>
+</div>
+} -->

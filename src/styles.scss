@@ -66,3 +66,58 @@ a[mat-list-item] .mdc-list-item__primary-text {
 .mat-mdc-menu-item {
     text-transform: uppercase;
 }
+
+.mat-mdc-snack-bar-container {
+    @include mat.snack-bar-overrides(
+        (
+            container-color: #333333,
+            supporting-text-color: white,
+            button-color: white
+        )
+    );
+}
+.paragraph-header {
+    font-size: 1.2rem;
+    padding: 0.2rem 0;
+    font-weight: bold;
+}
+.band-content {
+    width: 100%;
+    line-height: 1.6;
+}
+.iframe-container {
+    break-inside: avoid;
+    display: flex;
+    flex-direction: column;
+    // gap: 1rem;
+    iframe {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        height: auto;
+        border: none;
+    }
+
+    .iframe-subscript {
+        font-family: Roboto;
+        font-size: 0.8rem;
+        border-bottom: 1px solid gray;
+        border-left: 1px solid gray;
+        border-right: 1px solid gray;
+        padding: 0.5rem;
+    }
+}
+.image-container {
+    break-inside: avoid;
+    img {
+        width: 100%;
+    }
+    .img-subscript {
+        font-family: Roboto;
+        font-size: 0.8rem;
+        border-bottom: 1px solid gray;
+        border-left: 1px solid gray;
+        border-right: 1px solid gray;
+        padding: 0.5rem;
+    }
+}

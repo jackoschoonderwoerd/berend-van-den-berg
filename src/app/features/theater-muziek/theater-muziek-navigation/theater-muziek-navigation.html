@@ -1,0 +1,10 @@
+<nav>
+    @for (item of navigationStore.theaterMusic(); track item.slug) {
+    <a mat-list-item
+        [routerLink]="'/' + item.slug"
+        routerLinkActive="link-active">
+        {{ item.en }}
+
+    </a>
+    }
+</nav>

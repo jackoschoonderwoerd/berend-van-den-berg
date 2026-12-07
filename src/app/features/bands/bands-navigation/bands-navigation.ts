@@ -11,4 +11,15 @@ import { MatListModule, MatNavList } from '@angular/material/list';
 })
 export class BandsNavigation {
     readonly navigationStore = inject(NavigationStore)
+
+    breakNameOnComma(bandName: string) {
+        if (!bandName.includes(',')) {
+            return bandName
+        }
+        else {
+            const namesArray = bandName.split(',')
+            console.log(namesArray);
+            return ''
+        }
+    }
 }

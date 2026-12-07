@@ -1,0 +1,71 @@
+<div class="concert">
+
+    <span class="date">
+        {{ concert().startAt | date:'dd MMM yyyy' }}
+    </span>
+
+    <div class="venue-location">
+        @if (venue(); as v) {
+        <span>{{ v.name }}</span>
+        <span>{{ v.city }}</span>
+        }
+    </div>
+
+    <div class="actions">
+        <button mat-icon-button
+            aria-label="Concert information"
+            (click)="openInfo()">
+            <mat-icon>info_outline</mat-icon>
+        </button>
+
+        @if (isAdmin()) {
+        <button mat-icon-button
+            aria-label="Edit concert"
+            (click)="edit.emit(concert())">
+            <mat-icon>edit</mat-icon>
+        </button>
+
+        <button mat-icon-button
+            aria-label="Delete concert"
+            [disabled]="deleting()"
+            (click)="delete.emit(concert())">
+            <mat-icon>delete</mat-icon>
+        </button>
+        }
+    </div>
+
+</div>
+<!-- <div class="concert">
+
+    <span class="date">
+        {{ concert().startAt | date:'dd MMM yyyy' }}
+    </span>
+
+    <div class="venue-location">
+        @if (venue(); as v) {
+        <span>{{ v.name }}</span>
+        <span>{{ v.city }}</span>
+        }
+    </div>
+
+    <button mat-icon-button
+        aria-label="Concert information"
+        (click)="openInfo()">
+        <mat-icon>info_outline</mat-icon>
+    </button>
+
+    @if (isAdmin()) {
+    <button mat-icon-button
+        aria-label="Edit concert"
+        (click)="edit.emit(concert())">
+        <mat-icon>edit</mat-icon>
+    </button>
+
+    <button mat-icon-button
+        aria-label="Delete concert"
+        [disabled]="deleting()"
+        (click)="delete.emit(concert())">
+        <mat-icon>delete</mat-icon>
+    </button>
+    }
+</div> -->

@@ -1,0 +1,145 @@
+.concert {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+
+    width: 100%;
+    max-width: 500px;
+    margin-inline: auto;
+
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(207, 70, 70, 0.25);
+
+    .date {
+        white-space: nowrap;
+    }
+
+    .venue-location {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        gap: 0.15rem;
+
+        span:last-child {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+    }
+
+    .actions {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .concert {
+        grid-template-columns: 90px minmax(0, 1fr) auto;
+        gap: 0.5rem;
+
+        .date {
+            font-size: 0.85rem;
+        }
+    }
+}
+
+// .concert {
+//     display: grid;
+//     grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr) auto auto auto;
+//     align-items: center;
+//     gap: 0.75rem;
+//     padding: 0.35rem 0;
+//     border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+
+//     .date {
+//         white-space: nowrap;
+//     }
+
+//     .venue,
+//     .city {
+//         min-width: 0;
+//     }
+// }
+
+// @media (max-width: 600px) {
+//     .concert {
+//         grid-template-columns: 90px minmax(0, 1fr) auto;
+//         gap: 0.5rem;
+
+//         .date {
+//             font-size: 0.85rem;
+//         }
+
+//         .city {
+//             display: none;
+//         }
+//     }
+// }
+
+// // .concert-date {
+// //     display: flex;
+// //     flex-direction: column;
+// //     align-items: center;
+// //     text-align: center;
+
+// //     .day {
+// //         font-size: 2rem;
+// //         font-weight: 600;
+// //     }
+
+// //     .month {
+// //         font-size: 1.1rem;
+// //         text-transform: uppercase;
+// //     }
+
+// //     .year {
+// //         font-size: 0.85rem;
+// //     }
+// // }
+
+// // .concert-details {
+// //     min-width: 0;
+
+// //     h3 {
+// //         margin: 0 0 0.5rem;
+// //     }
+
+// //     .venue,
+// //     .time {
+// //         margin-bottom: 0.5rem;
+// //     }
+
+// //     a {
+// //         display: inline-block;
+// //         margin-block: 0.25rem;
+// //     }
+// // }
+
+// // .concert-actions {
+// //     display: flex;
+// //     align-items: flex-start;
+// // }
+
+// // .unpublished {
+// //     display: block;
+// //     margin-top: 0.5rem;
+// //     color: #e6a23c;
+// //     font-style: italic;
+// // }
+
+// // @media (max-width: 600px) {
+// //     .concert {
+// //         grid-template-columns: 60px minmax(0, 1fr);
+// //         gap: 1rem;
+// //     }
+
+// //     .concert-actions {
+// //         grid-column: 2;
+// //     }
+
+// //     .concert-date .day {
+// //         font-size: 1.5rem;
+// //     }
+// // }

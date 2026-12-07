@@ -20,7 +20,14 @@ export const NavigationStore = signalStore(
             },
             setSidenavOpen(open: boolean) {
                 patchState(store, { sidenavOpen: open });
+            },
+            setCurrentRoute(route: string) {
+                patchState(store, state => ({
+                    previousRoute: state.currentRoute,
+                    currentRoute: route
+                }));
             }
+
 
         }
     }),
@@ -28,6 +35,11 @@ export const NavigationStore = signalStore(
         bands: computed(() =>
             store.menuItems()
                 .find(item => item.slug === 'bands')
+                ?.subMenuItems ?? []
+        ),
+        theaterMusic: computed(() =>
+            store.menuItems()
+                .find(item => item.slug === 'theater-music')
                 ?.subMenuItems ?? []
         )
     })),

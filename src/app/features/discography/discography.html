@@ -1,0 +1,12 @@
+<div class="filler"></div>
+<div class="discographies-wrapper">
+    @for(item of discographyStore.discographyItems(); track $index) {
+    <div class="discography">
+        <img [src]="item.imagePath"
+            alt="">
+        @if(item.subscript) {
+        <div class="subscript">{{item.subscript}}</div>
+        }
+    </div>
+    }
+</div>

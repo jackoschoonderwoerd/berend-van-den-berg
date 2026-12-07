@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, OnInit, Signal, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, inject, OnInit, Signal, signal, viewChild, DestroyRef } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { Header } from './navigation/header/header';
 import { Footer } from './navigation/footer/footer';
@@ -9,6 +9,9 @@ import { filter } from 'rxjs';
 import { MatSidenavContent } from '@angular/material/sidenav';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UpdateService } from './services/update.service';
+import { NavigationTrackingService } from './navigation/navigation-tracking-service';
+import { ErudaService } from './services/eruda-service';
+
 
 @Component({
     selector: 'app-root',
@@ -36,7 +39,13 @@ export class App {
 
     readonly sidenavContent = viewChild(MatSidenavContent);
 
-    // private updateService = inject(UpdateService);
+    private scrollTimeout?: ReturnType<typeof setTimeout>;
+
+    private readonly destroyRef = inject(DestroyRef);
+
+    private navigationTracking = inject(NavigationTrackingService);
+
+    private readonly erudaService = inject(ErudaService);
 
     main = viewChild<ElementRef<HTMLElement>>('main');
 
@@ -57,53 +66,41 @@ export class App {
                 this.headerHidden.set(false);
                 this.lastScrollTop = 0;
             });
+        this.destroyRef.onDestroy(() => {
+            clearTimeout(this.scrollTimeout);
+        });
     }
-
-
 
     onScroll(event: Event) {
         const element = event.target as HTMLElement;
         const currentScrollTop = element.scrollTop;
 
+        // Reset the timer whenever scrolling occurs
+        clearTimeout(this.scrollTimeout);
+
+        this.scrollTimeout = setTimeout(() => {
+
+            this.headerHidden.set(false);
+
+        }, 2000);
+
+        // Ignore tiny movements
         if (Math.abs(currentScrollTop - this.lastScrollTop) < 5) {
             return;
         }
 
+        // Hide when scrolling down, show when scrolling up
         this.headerHidden.set(
             currentScrollTop > this.lastScrollTop &&
             currentScrollTop > 80
         );
 
+
+
         this.lastScrollTop = currentScrollTop;
     }
-    // onScroll(element: HTMLElement) {
-    //     const currentScrollTop = element.scrollTop;
 
-    //     if (Math.abs(currentScrollTop - this.lastScrollTop) < 5) {
-    //         return;
-    //     }
 
-    //     this.headerHidden.set(
-    //         currentScrollTop > this.lastScrollTop &&
-    //         currentScrollTop > 80
-    //     );
 
-    //     this.lastScrollTop = currentScrollTop;
-    // }
-
-    // onScroll(element: HTMLElement) {
-
-    //     const currentScrollTop = element.scrollTop;
-
-    //     if (Math.abs(currentScrollTop - this.lastScrollTop) < 5) {
-    //         return;
-    //     }
-
-    //     this.headerHidden.set(
-    //         currentScrollTop > this.lastScrollTop && currentScrollTop > 80
-    //     );
-
-    //     this.lastScrollTop = currentScrollTop;
-    // }
 
 }

@@ -1,0 +1,12 @@
+<p>theater-muziek works!</p>
+<div class="filler"></div>
+<div class="theater-muziek-layout">
+    @if(!uiStore.max800()) {
+    <app-theater-muziek-navigation />
+    }
+
+    <div class="theater-muziek-content">
+        <router-outlet />
+    </div>
+
+</div>
