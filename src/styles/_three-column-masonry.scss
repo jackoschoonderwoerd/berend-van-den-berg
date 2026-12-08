@@ -20,6 +20,7 @@
         columns: 1;
     }
     .image-container {
+        padding-bottom: 1rem;
         img {
             width: 100%;
         }
@@ -29,8 +30,5 @@
             border-right: 1px solid gray;
             padding: 0.5rem;
         }
-    }
-    * {
-        padding-bottom: 1rem;
     }
 }

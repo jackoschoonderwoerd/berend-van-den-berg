@@ -120,4 +120,38 @@ a[mat-list-item] .mdc-list-item__primary-text {
         border-right: 1px solid gray;
         padding: 0.5rem;
     }
+    .photographer {
+        background-color: black;
+        color: white;
+    }
+}
+.image-container {
+    .image-wrapper {
+        position: relative;
+        // border: 1px solid red;
+        img {
+            width: 100%;
+            display: block;
+        }
+        .photographer {
+            font-family: Roboto;
+            font-size: 0.75rem;
+            padding: 0.1rem 0.3rem;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background-color: black;
+            color: white;
+            border: 1px solid gray;
+        }
+    }
+    break-inside: avoid;
+    .img-subscript {
+        font-family: Roboto;
+        font-size: 0.8rem;
+        border-bottom: 1px solid gray;
+        border-left: 1px solid gray;
+        border-right: 1px solid gray;
+        padding: 0.5rem;
+    }
 }
