@@ -111,6 +111,7 @@ a[mat-list-item] .mdc-list-item__primary-text {
     break-inside: avoid;
     img {
         width: 100%;
+        display: block;
     }
     .img-subscript {
         font-family: Roboto;
@@ -140,9 +141,8 @@ a[mat-list-item] .mdc-list-item__primary-text {
             position: absolute;
             bottom: 0;
             right: 0;
-            background-color: black;
-            color: white;
-            border: 1px solid gray;
+            background-color: darkgray;
+            color: black;
         }
     }
     break-inside: avoid;

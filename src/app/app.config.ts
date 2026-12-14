@@ -21,8 +21,13 @@ import {
 
 import {
     getFirestore,
-    provideFirestore
+    provideFirestore,
 } from '@angular/fire/firestore';
+
+import {
+    provideStorage,
+    getStorage
+} from '@angular/fire/storage';
 
 import { environment } from '../environments/environment';
 
@@ -39,6 +44,8 @@ export const appConfig: ApplicationConfig = {
         provideAuth(() => getAuth()),
 
         provideFirestore(() => getFirestore()),
+
+        provideStorage(() => getStorage()),
 
         provideServiceWorker('ngsw-worker.js', {
             enabled: !isDevMode(),

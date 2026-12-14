@@ -10,6 +10,10 @@ export const routes: Routes = [
             .then(c => c.Home)
     },
     {
+        path: 'news', loadComponent: () => import('./features/news/news')
+            .then(c => c.News)
+    },
+    {
         path: 'reviews', loadComponent: () => import('./features/reviews/reviews')
             .then(c => c.Reviews)
     },

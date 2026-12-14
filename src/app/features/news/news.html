@@ -1,1 +1,50 @@
-<p>news works!</p>
+<div class="filler"
+    style="height:6rem;"></div>
+<div class="news-page">
+
+    <header>
+        <!-- <h1>News</h1> -->
+
+        @if (authStore.isLoggedIn()) {
+        <button mat-flat-button
+            (click)="addNewsItem()">
+            Add news
+        </button>
+        }
+    </header>
+
+    @if (newsStore.loading()) {
+    <p>Loading news...</p>
+    } @else {
+
+    @for (
+    item of (
+    authStore.isLoggedIn()
+    ? newsStore.newsItems()
+    : newsStore.visibleNewsItems()
+    );
+    track item.id
+    ) {
+
+    <app-news-item [item]="item" />
+
+    @if (authStore.isLoggedIn()) {
+    <div class="admin-actions">
+        <button mat-flat-button
+            (click)="editNewsItem(item)">
+            Edit
+        </button>
+
+        <button mat-flat-button
+            (click)="deleteNewsItem(item)">
+            Delete
+        </button>
+    </div>
+    }
+
+    } @empty {
+    <p>No news available.</p>
+    }
+    }
+
+</div>

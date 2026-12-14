@@ -1,0 +1,235 @@
+<h2 mat-dialog-title>
+    {{ newsItem ? 'Edit news item' : 'Add news item' }}
+</h2>
+
+<mat-dialog-content>
+
+    <form [formGroup]="form"
+        class="news-form">
+
+        <h3>🇳🇱 Nederlands</h3>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Dutch title</mat-label>
+            <input matInput
+                formControlName="titleNl">
+        </mat-form-field>
+
+        <!-- Dutch Tiptap toolbar and editor here -->
+        @if (editorNl) {
+        <div class="editor-toolbar">
+
+            <button type="button"
+                (click)="editorNl.chain().focus().toggleBold().run()">
+                Bold
+            </button>
+
+            <button type="button"
+                (click)="editorNl.chain().focus().toggleItalic().run()">
+                Italic
+            </button>
+
+            <button type="button"
+                (click)="editorNl.chain().focus().toggleHeading({level: 2}).run()">
+                H2
+            </button>
+
+            <button type="button"
+                (click)="editorNl.chain().focus().toggleBulletList().run()">
+                List
+            </button>
+
+            <button type="button"
+                (click)="setLink(editorNl)">
+                Link
+            </button>
+
+        </div>
+        }
+
+        <div #editorNlElement
+            class="editor-content"></div>
+
+
+        <h3>🇬🇧 English</h3>
+
+        <mat-form-field appearance="outline">
+            <mat-label>English title</mat-label>
+            <input matInput
+                formControlName="titleEn">
+        </mat-form-field>
+
+        <!-- English Tiptap toolbar and editor here -->
+        @if (editorEn) {
+        <div class="editor-toolbar">
+
+            <button type="button"
+                (click)="editorEn.chain().focus().toggleBold().run()">
+                Bold
+            </button>
+
+            <button type="button"
+                (click)="editorEn.chain().focus().toggleItalic().run()">
+                Italic
+            </button>
+
+            <button type="button"
+                (click)="editorEn.chain().focus().toggleHeading({level: 2}).run()">
+                H2
+            </button>
+
+            <button type="button"
+                (click)="editorEn.chain().focus().toggleBulletList().run()">
+                List
+            </button>
+
+            <button type="button"
+                (click)="setLink(editorEn)">
+                Link
+            </button>
+
+        </div>
+        }
+
+        <div #editorEnElement
+            class="editor-content"></div>
+
+
+        <label for="publishedAt">Publication date</label>
+
+        <input id="publishedAt"
+            type="date"
+            formControlName="publishedAt">
+
+        <!-- Image selection here -->
+
+        <mat-checkbox formControlName="visible">
+            Visible to visitors
+        </mat-checkbox>
+
+        <h3>Image</h3>
+
+        @if (newsItem?.imageUrl && !removeExistingImage() && !selectedFile()) {
+        <img class="preview"
+            [src]="newsItem!.imageUrl"
+            alt="Current news image">
+        }
+
+        <input type="file"
+            accept="image/*"
+            (change)="onFileSelected($event)">
+
+        @if (selectedFile(); as file) {
+        <p>Selected: {{ file.name }}</p>
+        }
+
+        @if (newsItem?.imagePath && !removeExistingImage()) {
+        <button mat-button
+            type="button"
+            (click)="removeImage()">
+            Remove image
+        </button>
+        }
+
+    </form>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+    <button mat-button
+        type="button"
+        mat-dialog-close
+        [disabled]="saving()">
+        Cancel
+    </button>
+
+    <button mat-flat-button
+        type="button"
+        [disabled]="form.invalid || saving()"
+        (click)="save()">
+        {{ saving() ? 'Saving...' : 'Save' }}
+    </button>
+
+</mat-dialog-actions>
+
+<!-- <h3>🇳🇱 Nederlands</h3>
+
+<mat-form-field appearance="outline">
+    <mat-label>Dutch title</mat-label>
+    <input matInput
+        formControlName="titleNl">
+</mat-form-field>
+
+@if (editorNl) {
+<div class="editor-toolbar">
+    <button type="button"
+        (click)="editorNl.chain().focus().toggleBold().run()">
+        Bold
+    </button>
+
+    <button type="button"
+        (click)="editorNl.chain().focus().toggleItalic().run()">
+        Italic
+    </button>
+
+    <button type="button"
+        (click)="editorNl.chain().focus().toggleHeading({level: 2}).run()">
+        H2
+    </button>
+
+    <button type="button"
+        (click)="editorNl.chain().focus().toggleBulletList().run()">
+        List
+    </button>
+
+    <button type="button"
+        (click)="setLink(editorNl)">
+        Link
+    </button>
+</div>
+}
+
+
+<div #editorNlElement
+    class="editor-content"></div>
+
+<h3>🇬🇧 English</h3>
+
+<mat-form-field appearance="outline">
+    <mat-label>English title</mat-label>
+    <input matInput
+        formControlName="titleEn">
+</mat-form-field>
+
+@if (editorEn) {
+<div class="editor-toolbar">
+    <button type="button"
+        (click)="editorEn.chain().focus().toggleBold().run()">
+        Bold
+    </button>
+
+    <button type="button"
+        (click)="editorEn.chain().focus().toggleItalic().run()">
+        Italic
+    </button>
+
+    <button type="button"
+        (click)="editorEn.chain().focus().toggleHeading({level: 2}).run()">
+        H2
+    </button>
+
+    <button type="button"
+        (click)="editorEn.chain().focus().toggleBulletList().run()">
+        List
+    </button>
+
+    <button type="button"
+        (click)="setLink(editorEn)">
+        Link
+    </button>
+</div>
+}
+<div #editorEnElement
+    class="editor-content"></div>
+ -->

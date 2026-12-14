@@ -1,0 +1,21 @@
+.news-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem;
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .admin-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid gray;
+    }
+}

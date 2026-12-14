@@ -1,0 +1,53 @@
+<article class="news-item">
+
+    <p class="date">
+        {{ item().publishedAt | date:'dd MMMM yyyy' }}
+    </p>
+
+    <h2>
+        {{
+            uiStore.activeLanguage() === 'nl'
+                ? item().titleNl
+                : (item().titleEn || item().titleNl)
+        }}
+    </h2>
+
+    @if (item().imageUrl) {
+    <img [src]="item().imageUrl"
+        [alt]="uiStore.activeLanguage() === 'nl'
+                ? item().titleNl
+                : (item().titleEn || item().titleNl)"
+        loading="lazy">
+    }
+    @if(item().contentEn){
+    <app-language-selector></app-language-selector>
+    }
+    <div class="news-content"
+        [innerHTML]="
+            uiStore.activeLanguage() === 'nl'
+                ? item().contentNl
+                : (item().contentEn || item().contentNl)
+        ">
+    </div>
+
+</article>
+
+<!-- <article class="news-item">
+
+    <p class="date">
+        {{ item().publishedAt | date:'dd MMMM yyyy' }}
+    </p>
+
+    <h2>{{ item().title }}</h2>
+
+    @if (item().imageUrl) {
+    <img [src]="item().imageUrl"
+        [alt]="item().title"
+        loading="lazy">
+    }
+
+    <div class="news-content"
+        [innerHTML]="item().content">
+    </div>
+
+</article> -->

@@ -14,10 +14,10 @@
 
     </div> -->
 
-
     @if(!uiStore.isMobile()) {
 
     <nav>
+        <app-language-selector></app-language-selector>
 
         @for (item of navigationStore.menuItems(); track item.slug) {
 

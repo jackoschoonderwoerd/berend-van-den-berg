@@ -1,0 +1,15 @@
+<div class="language-selector">
+    <button type="button"
+        (click)="setLanguage('nl')"
+        [class.active]="uiStore.activeLanguage() === 'nl'"
+        aria-label="Nederlands">
+        🇳🇱
+    </button>
+
+    <button type="button"
+        (click)="setLanguage('en')"
+        [class.active]="uiStore.activeLanguage() === 'en'"
+        aria-label="English">
+        🇬🇧
+    </button>
+</div>
