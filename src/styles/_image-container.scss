@@ -1,0 +1,28 @@
+.image-container {
+    break-inside: avoid;
+}
+.image-wrapper {
+    position: relative;
+}
+img {
+    width: 100%;
+    display: block;
+}
+.photographer {
+    font-family: Roboto;
+    font-size: 0.75rem;
+    padding: 0.1rem 0.3rem;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: darkgray;
+    color: black;
+}
+.img-subscript {
+    font-family: Roboto;
+    font-size: 0.8rem;
+    border-top: 1px solid gray;
+    padding: 0.5rem;
+    background-color: #4e4f4f;
+    color: white;
+}

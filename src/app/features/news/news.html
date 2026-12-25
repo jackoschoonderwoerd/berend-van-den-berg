@@ -1,4 +1,4 @@
-<div class="filler"
+<div class="filler-for-toolbar"
     style="height:6rem;"></div>
 <div class="news-page">
 
@@ -26,9 +26,12 @@
     track item.id
     ) {
 
-    <app-news-item [item]="item" />
+    <app-news-item [item]="item"
+        (edit)="editNewsItem($event)"
+        (delete)="deleteNewsItem($event)" />
+    <!-- <app-news-item [item]="item" /> -->
 
-    @if (authStore.isLoggedIn()) {
+    <!-- @if (authStore.isLoggedIn()) {
     <div class="admin-actions">
         <button mat-flat-button
             (click)="editNewsItem(item)">
@@ -40,7 +43,7 @@
             Delete
         </button>
     </div>
-    }
+    } -->
 
     } @empty {
     <p>No news available.</p>

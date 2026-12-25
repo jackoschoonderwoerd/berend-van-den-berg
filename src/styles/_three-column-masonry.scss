@@ -1,17 +1,8 @@
-.filler {
-    height: 6rem;
-}
 .content-wrapper {
     padding: 1rem;
     columns: 3;
-    column-gap: 1.5rem;
     max-width: 1000px;
     margin: auto;
-
-    // @media (max-width: 1400px) {
-    //     columns: 3;
-    // }
-
     @media (max-width: 1100px) {
         columns: 2;
     }
@@ -19,16 +10,7 @@
     @media (max-width: 800px) {
         columns: 1;
     }
-    .image-container {
-        padding-bottom: 1rem;
-        img {
-            width: 100%;
-        }
-        .img-subscript {
-            border-bottom: 1px solid gray;
-            border-left: 1px solid gray;
-            border-right: 1px solid gray;
-            padding: 0.5rem;
-        }
-    }
+}
+section {
+    margin-bottom: 1rem;
 }

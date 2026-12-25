@@ -52,7 +52,7 @@ export const initialDiscograpySlice: DiscographySlice = {
             subscript: null
         },
         {
-            imagePath: 'discography/hein-de jong.webp',
+            imagePath: 'discography/hein-de-jong.webp',
             subscript: null
         },
         {

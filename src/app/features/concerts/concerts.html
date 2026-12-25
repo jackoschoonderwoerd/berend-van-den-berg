@@ -1,4 +1,4 @@
-<div class="filler"
+<div class="filler-for-toolbar"
     style="height:6rem;"></div>
 <div class="concerts-wrapper">
 
@@ -24,7 +24,7 @@
     } @else {
 
     <section class="upcoming">
-        <div class="paragraph-header">Upcoming concerts</div>
+        <div class="chapter-header">Upcoming concerts</div>
 
         @for (concert of upcomingConcerts(); track concert.id) {
         <app-concert-item [concert]="concert"
@@ -38,7 +38,7 @@
     </section>
 
     <section class="past">
-        <div class="paragraph-header">Past concerts</div>
+        <div class="chapter-header">Past concerts</div>
 
         @for (concert of pastConcerts(); track concert.id) {
         <app-concert-item [concert]="concert"

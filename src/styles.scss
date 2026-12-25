@@ -22,6 +22,11 @@ html {
             density: 0
         )
     );
+    @include mat.dialog-overrides(
+        (
+            container-color: white
+        )
+    );
 }
 
 body {
@@ -76,82 +81,6 @@ a[mat-list-item] .mdc-list-item__primary-text {
         )
     );
 }
-.paragraph-header {
-    font-size: 1.2rem;
-    padding: 0.2rem 0;
-    font-weight: bold;
-}
-.band-content {
-    width: 100%;
-    line-height: 1.6;
-}
-.iframe-container {
-    break-inside: avoid;
-    display: flex;
-    flex-direction: column;
-    // gap: 1rem;
-    iframe {
-        display: block;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        height: auto;
-        border: none;
-    }
-
-    .iframe-subscript {
-        font-family: Roboto;
-        font-size: 0.8rem;
-        border-bottom: 1px solid gray;
-        border-left: 1px solid gray;
-        border-right: 1px solid gray;
-        padding: 0.5rem;
-    }
-}
-.image-container {
-    break-inside: avoid;
-    img {
-        width: 100%;
-        display: block;
-    }
-    .img-subscript {
-        font-family: Roboto;
-        font-size: 0.8rem;
-        border-bottom: 1px solid gray;
-        border-left: 1px solid gray;
-        border-right: 1px solid gray;
-        padding: 0.5rem;
-    }
-    .photographer {
-        background-color: black;
-        color: white;
-    }
-}
-.image-container {
-    .image-wrapper {
-        position: relative;
-        // border: 1px solid red;
-        img {
-            width: 100%;
-            display: block;
-        }
-        .photographer {
-            font-family: Roboto;
-            font-size: 0.75rem;
-            padding: 0.1rem 0.3rem;
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            background-color: darkgray;
-            color: black;
-        }
-    }
-    break-inside: avoid;
-    .img-subscript {
-        font-family: Roboto;
-        font-size: 0.8rem;
-        border-bottom: 1px solid gray;
-        border-left: 1px solid gray;
-        border-right: 1px solid gray;
-        padding: 0.5rem;
-    }
+.filler-for-toolbar {
+    height: 6rem;
 }

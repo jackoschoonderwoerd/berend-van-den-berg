@@ -1,9 +1,21 @@
+// @use "./../../band-shared";
+// @use "./../../../../../styles/chapters";
+// @use "./../../../../../styles/iframe-container";
+@use "./../../../../styles//chapters";
+@use "./../../../../styles//image-container";
+
 .news-item {
     margin-bottom: 2rem;
+    border: 1px solid gray;
+    padding: 1rem;
+    background-color: whitesmoke;
+    @media (max-width: 550px) {
+        padding: 0.5rem;
+    }
 
     .date {
         font-size: 0.85rem;
-        color: gray;
+        // color: gray;
     }
 
     h2 {
@@ -19,5 +31,10 @@
 
     .news-content {
         line-height: 1.6;
+    }
+    .admin-actions {
+        display: flex;
+        justify-content: end;
+        gap: 1rem;
     }
 }

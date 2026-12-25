@@ -1,9 +1,10 @@
+@use "./../../../styles//image-container";
 .header-container {
     width: 100%;
     height: 14rem;
     overflow: hidden;
     @media (max-width: 768px) {
-        height: 7rem;
+        height: 6rem;
     }
 
     .img-frost {
@@ -33,11 +34,11 @@
             display: flex;
             flex-direction: column;
             gap: 2rem;
-            div > img {
-                display: block;
-                width: 100%;
-                height: auto;
-            }
+            // div > img {
+            //     display: block;
+            //     width: 100%;
+            //     height: auto;
+            // }
         }
         .right {
             .introduction-txt {

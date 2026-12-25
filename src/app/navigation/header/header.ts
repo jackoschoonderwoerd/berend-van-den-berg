@@ -8,7 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { UserInterfaceStore } from '../../shared/user-interface-store/user-inerface-store';
-import { LanguageSelector } from '../../shared/language-selector/language-selector';
+
 
 
 @Component({
@@ -20,7 +20,6 @@ import { LanguageSelector } from '../../shared/language-selector/language-select
         MatIconModule,
         MatMenuModule,
         MatButtonModule,
-        LanguageSelector,
     ],
     templateUrl: './header.html',
     styleUrl: './header.scss',

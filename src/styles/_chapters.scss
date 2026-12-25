@@ -1,0 +1,17 @@
+.chapter {
+    background-color: whitesmoke;
+    padding: 0.5rem;
+    border: 1px solid gray;
+    p {
+        margin: 0 0 0.5rem;
+    }
+}
+.chapter-header {
+    font-size: 1.2rem;
+    padding: 0.2rem 0;
+    font-weight: bold;
+}
+.chapter-text-block {
+    width: 100%;
+    line-height: 1.6;
+}

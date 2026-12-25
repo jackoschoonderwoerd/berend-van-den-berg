@@ -4,13 +4,13 @@
         {{ item().publishedAt | date:'dd MMMM yyyy' }}
     </p>
 
-    <h2>
+    <div class="chapter-header">
         {{
             uiStore.activeLanguage() === 'nl'
                 ? item().titleNl
                 : (item().titleEn || item().titleNl)
         }}
-    </h2>
+    </div>
 
     @if (item().imageUrl) {
     <img [src]="item().imageUrl"
@@ -29,25 +29,20 @@
                 : (item().contentEn || item().contentNl)
         ">
     </div>
+    @if (authStore.isLoggedIn()) {
+    <div class="admin-actions">
+        <button mat-flat-button
+            type="button"
+            (click)="edit.emit(item())">
+            Edit
+        </button>
 
-</article>
-
-<!-- <article class="news-item">
-
-    <p class="date">
-        {{ item().publishedAt | date:'dd MMMM yyyy' }}
-    </p>
-
-    <h2>{{ item().title }}</h2>
-
-    @if (item().imageUrl) {
-    <img [src]="item().imageUrl"
-        [alt]="item().title"
-        loading="lazy">
+        <button mat-flat-button
+            type="button"
+            (click)="delete.emit(item())">
+            Delete
+        </button>
+    </div>
     }
 
-    <div class="news-content"
-        [innerHTML]="item().content">
-    </div>
-
-</article> -->
+</article>
